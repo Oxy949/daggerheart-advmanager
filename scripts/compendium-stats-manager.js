@@ -14,7 +14,7 @@ export class CompendiumStatsManager extends HandlebarsApplicationMixin(Applicati
         classes: [MODULE_ID],
         tag: "form",
         window: {
-            title: "Manage Stat Sources",
+            title: "DHAM.Windows.StatsManager",
             icon: "fas fa-chart-pie",
             resizable: false,
             width: 700, // Increased width to fit new inputs
@@ -102,7 +102,7 @@ export class CompendiumStatsManager extends HandlebarsApplicationMixin(Applicati
 
                     const finalFolder = customFolderInput && customFolderInput.trim() !== "" 
                         ? customFolderInput.trim() 
-                        : `Imported from ${defaultLabel}`;
+                        : localize("Importer.ImportedFrom", { label: defaultLabel });
                     
                     // Execute import using the exposed global function
                     if (globalThis.AM && globalThis.AM.ImportFeatures) {

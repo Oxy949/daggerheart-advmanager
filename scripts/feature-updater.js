@@ -26,7 +26,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
         classes: [MODULE_ID],
         tag: "form",
         window: {
-            title: "Feature Flag Updater",
+            title: "DHAM.Windows.FeatureUpdater",
             icon: "fas fa-tags",
             resizable: false,
             width: 400,
@@ -49,7 +49,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
         // Prepare Tier Options
         const tiers = [1, 2, 3, 4].map(t => ({
             value: t,
-            label: `Tier ${t}`,
+            label: localize("Common.Tier", { tier: t }),
             selected: t === this.formState.tier
         }));
 
@@ -61,7 +61,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
             const isSelected = capitalizedKey.toLowerCase() === (this.formState.type || "").toLowerCase();
             return {
                 value: capitalizedKey, 
-                label: capitalizedKey,
+                label: localizeType(k),
                 selected: isSelected
             };
         });
@@ -106,13 +106,13 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
             const data = JSON.parse(event.dataTransfer.getData("text/plain"));
             
             if (data.type !== "Item") {
-                ui.notifications.warn("Please drop an Item.");
+                ui.notifications.warn(localize("FeatureUpdater.PleaseDropItem"));
                 return;
             }
 
             const item = await fromUuid(data.uuid);
             if (!item) {
-                ui.notifications.error("Could not resolve Item UUID.");
+                ui.notifications.error(localize("FeatureUpdater.CouldNotResolveItem"));
                 return;
             }
 
@@ -132,19 +132,19 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
 
         } catch (e) {
             console.error(e);
-            ui.notifications.error("Invalid drop data.");
+            ui.notifications.error(localize("FeatureUpdater.InvalidDrop"));
         }
     }
 
     async _onSubmit(event, form, formData) {
         if (!this.selectedItemUuid) {
-            ui.notifications.warn("No item selected.");
+            ui.notifications.warn(localize("FeatureUpdater.NoItemSelected"));
             return;
         }
 
         const item = await fromUuid(this.selectedItemUuid);
         if (!item) {
-            ui.notifications.error("Item no longer exists.");
+            ui.notifications.error(localize("FeatureUpdater.CouldNotResolveItem"));
             this.selectedItem = null;
             this.selectedItemUuid = null;
             this.render();
@@ -188,7 +188,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
 
         } catch (err) {
             console.error(err);
-            ui.notifications.error("Failed to update item flags.");
+            ui.notifications.error(localize("FeatureUpdater.FailedUpdate"));
         }
     }
 }
