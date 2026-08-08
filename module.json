@@ -112,8 +112,8 @@
       "src": "styles/style.css"
     }
   ],
-  "url": "https://github.com/brunocalado/daggerheart-advmanager",
-  "manifest": "https://raw.githubusercontent.com/brunocalado/daggerheart-advmanager/main/module.json",
-  "download": "https://codeload.github.com/brunocalado/daggerheart-advmanager/zip/main",
+  "url": "https://github.com/oxy949/daggerheart-advmanager",
+  "manifest": "https://raw.githubusercontent.com/oxy949/daggerheart-advmanager/main/module.json",
+  "download": "https://codeload.github.com/oxy949/daggerheart-advmanager/zip/main",
   "flags": {}
 }
